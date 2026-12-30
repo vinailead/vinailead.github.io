@@ -1190,3 +1190,302 @@ dialog::backdrop {
     width: 100%;
   }
 }
+
+/* ============================================================
+   Editorial Scroll Progress Bar (Option 4)
+   ============================================================ */
+.scroll-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--ink);
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.reveal-ready {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.48s ease, transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-ready.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============================================================
+   Problem-First -> Model-Last Stepper (Option 1)
+   ============================================================ */
+.section-approach {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.approach-shell {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.approach-tabs {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 1.25rem;
+}
+
+.approach-tab {
+  position: relative;
+  background: transparent;
+  border: 0;
+  padding: 0.7rem 0.5rem 0.9rem;
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--font-body);
+  color: var(--ink-muted);
+  transition: color 0.16s ease;
+}
+
+.approach-tab:hover,
+.approach-tab[aria-selected="true"] {
+  color: var(--ink);
+}
+
+.approach-num {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+  margin-bottom: 0.2rem;
+}
+
+.approach-tab[aria-selected="true"] .approach-num {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.approach-name {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.approach-indicator {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 2px;
+  width: 25%;
+  background: var(--ink);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.approach-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.25rem 1.35rem;
+  animation: approachFade 0.22s ease;
+}
+
+@keyframes approachFade {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.approach-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.approach-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  margin-bottom: 0.35rem;
+}
+
+.approach-grid p {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.48;
+  margin: 0;
+}
+
+.approach-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.95rem;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+.btn-inline {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.32rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.btn-inline:hover {
+  background: var(--surface-subtle);
+}
+
+/* ============================================================
+   Live Decision Trace Card (Option 3)
+   ============================================================ */
+.trace-card {
+  background: #09090b;
+  color: #f4f4f5;
+  border: 1px solid #27272a;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow-md);
+}
+
+.trace-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.65rem 1.05rem;
+  background: #18181b;
+  border-bottom: 1px solid #27272a;
+  font-size: 0.74rem;
+  color: #a1a1aa;
+}
+
+.trace-replay {
+  font-family: var(--font-body);
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 0.24rem 0.68rem;
+  border-radius: 6px;
+  border: 1px solid #3f3f46;
+  background: #27272a;
+  color: #fafafa;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.trace-replay:hover {
+  background: #3f3f46;
+}
+
+.trace-lines {
+  list-style: none;
+  margin: 0;
+  padding: 1rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.trace-line {
+  display: grid;
+  grid-template-columns: 24px 128px minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  align-items: baseline;
+  opacity: 0;
+  transform: translateY(5px);
+  transition: opacity 0.28s ease, transform 0.28s ease;
+}
+
+.trace-line.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.trace-idx {
+  color: #71717a;
+}
+
+.trace-step {
+  color: #fafafa;
+  font-weight: 500;
+}
+
+.trace-val {
+  color: #a1a1aa;
+}
+
+.trace-tag {
+  font-size: 0.68rem;
+  padding: 0.12rem 0.48rem;
+  border-radius: 4px;
+  background: #27272a;
+  color: #fafafa;
+  border: 1px solid #3f3f46;
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  .approach-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .approach-indicator {
+    display: none;
+  }
+  .approach-tab[aria-selected="true"] {
+    box-shadow: inset 0 -2px 0 var(--ink);
+  }
+  .approach-grid {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+  }
+  .trace-line {
+    grid-template-columns: 20px 108px minmax(0, 1fr);
+  }
+  .trace-tag {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-ready,
+  .trace-line {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .approach-panel {
+    animation: none;
+  }
+  .approach-indicator {
+    transition: none;
+  }
+}

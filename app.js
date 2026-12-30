@@ -183,4 +183,172 @@
       }
     });
   }
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Option 4: 2px editorial scroll progress bar
+  const progressBar = document.getElementById('scroll-progress');
+  if (progressBar) {
+    let ticking = false;
+    const renderProgress = () => {
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+      progressBar.style.transform = `scaleX(${ratio})`;
+      ticking = false;
+    };
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(renderProgress);
+      }
+    }, { passive: true });
+    renderProgress();
+  }
+
+  // Option 4: Subtle scroll-triggered editorial reveal
+  if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+    const targets = document.querySelectorAll('.section-header, .pillar-card, .project-card, .skill-card, .approach-shell');
+    const observer = new IntersectionObserver((entries, obs) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          obs.unobserve(entry.target);
+        }
+      }
+    }, { threshold: 0.12, rootMargin: '0px 0px -24px 0px' });
+
+    for (const el of targets) {
+      el.classList.add('reveal-ready');
+      observer.observe(el);
+    }
+  }
+
+  // Option 1: Problem-First -> Model-Last accessible stepper
+  const approachTabs = Array.from(document.querySelectorAll('.approach-tab'));
+  const approachPanels = Array.from(document.querySelectorAll('.approach-panel'));
+  const approachIndicator = document.getElementById('approach-indicator');
+  const approachToggle = document.getElementById('approach-toggle');
+  const approachStatus = document.getElementById('approach-status');
+
+  if (approachTabs.length > 0 && approachPanels.length === approachTabs.length) {
+    let currentStep = 0;
+    let autoPlay = !prefersReducedMotion;
+    let timer = null;
+
+    const activateStep = (idx, focusTab = false) => {
+      currentStep = (idx + approachTabs.length) % approachTabs.length;
+      approachTabs.forEach((tab, i) => {
+        const selected = i === currentStep;
+        tab.setAttribute('aria-selected', String(selected));
+        tab.setAttribute('tabindex', selected ? '0' : '-1');
+        if (selected && focusTab) tab.focus();
+      });
+      approachPanels.forEach((panel, i) => {
+        panel.hidden = i !== currentStep;
+      });
+      if (approachIndicator) {
+        approachIndicator.style.transform = `translateX(${currentStep * 100}%)`;
+      }
+    };
+
+    const stopAuto = () => {
+      if (timer) {
+        window.clearInterval(timer);
+        timer = null;
+      }
+    };
+
+    const startAuto = () => {
+      stopAuto();
+      if (!autoPlay) return;
+      timer = window.setInterval(() => activateStep(currentStep + 1), 4200);
+    };
+
+    const syncToggleUi = () => {
+      if (approachToggle) approachToggle.textContent = autoPlay ? 'Pause' : 'Resume';
+      if (approachStatus) {
+        approachStatus.textContent = autoPlay
+          ? 'Select a gate to inspect \u00b7 auto-advances gently when idle'
+          : 'Auto-advance paused';
+      }
+    };
+
+    approachTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        autoPlay = false;
+        stopAuto();
+        syncToggleUi();
+        activateStep(Number(tab.dataset.step));
+      });
+      tab.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowRight') {
+          event.preventDefault();
+          autoPlay = false;
+          stopAuto();
+          syncToggleUi();
+          activateStep(currentStep + 1, true);
+        } else if (event.key === 'ArrowLeft') {
+          event.preventDefault();
+          autoPlay = false;
+          stopAuto();
+          syncToggleUi();
+          activateStep(currentStep - 1, true);
+        }
+      });
+    });
+
+    if (approachToggle) {
+      approachToggle.addEventListener('click', () => {
+        autoPlay = !autoPlay;
+        syncToggleUi();
+        if (autoPlay) startAuto();
+        else stopAuto();
+      });
+    }
+
+    syncToggleUi();
+    startAuto();
+  }
+
+  // Option 3: Live Decision Trace Card (plays once on view + replay button)
+  const traceCard = document.getElementById('mcp-trace');
+  const traceLines = Array.from(document.querySelectorAll('#mcp-trace .trace-line'));
+  const traceReplayBtn = document.getElementById('trace-replay-btn');
+
+  if (traceCard && traceLines.length > 0) {
+    let traceTimers = [];
+
+    const playTrace = () => {
+      for (const id of traceTimers) window.clearTimeout(id);
+      traceTimers = [];
+
+      if (prefersReducedMotion) {
+        for (const line of traceLines) line.classList.add('is-visible');
+        return;
+      }
+
+      for (const line of traceLines) line.classList.remove('is-visible');
+      traceLines.forEach((line, i) => {
+        traceTimers.push(window.setTimeout(() => {
+          line.classList.add('is-visible');
+        }, 120 + i * 340));
+      });
+    };
+
+    if (traceReplayBtn) {
+      traceReplayBtn.addEventListener('click', playTrace);
+    }
+
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+      for (const line of traceLines) line.classList.add('is-visible');
+    } else {
+      const traceObserver = new IntersectionObserver((entries, obs) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          playTrace();
+          obs.disconnect();
+        }
+      }, { threshold: 0.25 });
+      traceObserver.observe(traceCard);
+    }
+  }
 })();

@@ -34,7 +34,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,400,0,0&icon_names=arrow_outward,badge,build,call,check,close,content_copy,description,download,filter_alt,history,hub,insights,layers,menu_book,monitoring,newspaper,restart_alt,school,shield,terminal,upload_file,verified">
 
-  <link rel="stylesheet" href="./styles.css?v=3">
+  <link rel="stylesheet" href="./styles.css?v=4">
 
   <!-- Structured Data (JSON-LD) for Search Engines & LLMs -->
   <script type="application/ld+json">
@@ -101,6 +101,7 @@
         </ul>
       </nav>
     </div>
+    <span class="scroll-progress" id="scroll-progress" aria-hidden="true"></span>
   </header>
 
   <main id="main-content">
@@ -297,6 +298,116 @@
                 <strong>Certifications:</strong> Google AI Professional &middot; Google Generative AI Leader &middot; GitHub Agentic AI &middot; Nebius AI Builder &middot; LangGraph Deep Agents
               </div>
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How I Scope Section (Option 1: Problem-First -> Model-Last) -->
+    <section id="approach" class="section section-approach" aria-labelledby="approach-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">How I Scope</p>
+          <h2 id="approach-heading">Problem-first, model-last</h2>
+          <p class="section-subtitle">
+            Every engagement moves through four deterministic gates before choosing a frontier or open-weight model.
+          </p>
+        </div>
+
+        <div class="approach-shell" data-approach>
+          <div class="approach-tabs" role="tablist" aria-label="Scoping gates">
+            <button type="button" class="approach-tab" role="tab" id="tab-scope-0" aria-selected="true" aria-controls="panel-scope-0" data-step="0">
+              <span class="approach-num">01</span>
+              <span class="approach-name">Business Problem</span>
+            </button>
+            <button type="button" class="approach-tab" role="tab" id="tab-scope-1" aria-selected="false" aria-controls="panel-scope-1" data-step="1" tabindex="-1">
+              <span class="approach-num">02</span>
+              <span class="approach-name">Workflow &amp; Controls</span>
+            </button>
+            <button type="button" class="approach-tab" role="tab" id="tab-scope-2" aria-selected="false" aria-controls="panel-scope-2" data-step="2" tabindex="-1">
+              <span class="approach-num">03</span>
+              <span class="approach-name">Eval Gate</span>
+            </button>
+            <button type="button" class="approach-tab" role="tab" id="tab-scope-3" aria-selected="false" aria-controls="panel-scope-3" data-step="3" tabindex="-1">
+              <span class="approach-num">04</span>
+              <span class="approach-name">Model &amp; FinOps</span>
+            </button>
+            <span class="approach-indicator" id="approach-indicator" aria-hidden="true"></span>
+          </div>
+
+          <div class="approach-panels">
+            <div class="approach-panel" role="tabpanel" id="panel-scope-0" aria-labelledby="tab-scope-0">
+              <div class="approach-grid">
+                <div>
+                  <span class="approach-label">Question asked</span>
+                  <p>What P&amp;L metric moves if this works, and is AI even the right tool?</p>
+                </div>
+                <div>
+                  <span class="approach-label">Deterministic control</span>
+                  <p>Baseline SLA, cost-to-serve math, and a non-AI benchmark.</p>
+                </div>
+                <div>
+                  <span class="approach-label">Exit metric</span>
+                  <p>Signed ROI hypothesis with explicit kill criteria.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="approach-panel" role="tabpanel" id="panel-scope-1" aria-labelledby="tab-scope-1" hidden>
+              <div class="approach-grid">
+                <div>
+                  <span class="approach-label">Question asked</span>
+                  <p>Where can an agent read, draft, or write &mdash; and what stays locked?</p>
+                </div>
+                <div>
+                  <span class="approach-label">Deterministic control</span>
+                  <p>PII redaction, schema validation, and TIER_2 write approval gates.</p>
+                </div>
+                <div>
+                  <span class="approach-label">Exit metric</span>
+                  <p>Least-privilege tool contract and audit-trail spec.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="approach-panel" role="tabpanel" id="panel-scope-2" aria-labelledby="tab-scope-2" hidden>
+              <div class="approach-grid">
+                <div>
+                  <span class="approach-label">Question asked</span>
+                  <p>How do we prove quality and safety before paying for live traffic?</p>
+                </div>
+                <div>
+                  <span class="approach-label">Deterministic control</span>
+                  <p>Offline CI checks, prompt-injection tests, and golden dataset regressions.</p>
+                </div>
+                <div>
+                  <span class="approach-label">Exit metric</span>
+                  <p>Pass threshold cleared at $0 API spend per pull request.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="approach-panel" role="tabpanel" id="panel-scope-3" aria-labelledby="tab-scope-3" hidden>
+              <div class="approach-grid">
+                <div>
+                  <span class="approach-label">Question asked</span>
+                  <p>Which smallest model meets the SLA inside the unit-cost cap?</p>
+                </div>
+                <div>
+                  <span class="approach-label">Deterministic control</span>
+                  <p>Open-weight first, frontier fallback, and exact Decimal spend caps.</p>
+                </div>
+                <div>
+                  <span class="approach-label">Exit metric</span>
+                  <p>Observable cost-per-task and latency budget enforced in code.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="approach-footer">
+            <span id="approach-status">Select a gate to inspect &middot; auto-advances gently when idle</span>
+            <button type="button" class="btn-inline" id="approach-toggle">Pause</button>
           </div>
         </div>
       </div>
@@ -565,6 +676,40 @@
           </p>
         </div>
 
+        <!-- Option 3: Live Decision Trace Preview -->
+        <div class="trace-card" id="mcp-trace" aria-label="Example deterministic preflight decision trace">
+          <div class="trace-bar">
+            <span class="trace-title">runtime-trace &middot; deterministic preflight</span>
+            <button type="button" class="trace-replay" id="trace-replay-btn">Replay</button>
+          </div>
+          <ol class="trace-lines">
+            <li class="trace-line">
+              <span class="trace-idx">01</span>
+              <span class="trace-step">pii_redact</span>
+              <span class="trace-val">2 identifiers masked before model call</span>
+              <span class="trace-tag">CODE</span>
+            </li>
+            <li class="trace-line">
+              <span class="trace-idx">02</span>
+              <span class="trace-step">budget_guard</span>
+              <span class="trace-val">$0.004 reserved / $0.050 session cap</span>
+              <span class="trace-tag">PASS</span>
+            </li>
+            <li class="trace-line">
+              <span class="trace-idx">03</span>
+              <span class="trace-step">risk_tier</span>
+              <span class="trace-val">TIER_2_WRITE_HITL &rarr; awaiting token</span>
+              <span class="trace-tag">HITL</span>
+            </li>
+            <li class="trace-line">
+              <span class="trace-idx">04</span>
+              <span class="trace-step">model_route</span>
+              <span class="trace-val">small open-weight &rarr; frontier fallback</span>
+              <span class="trace-tag">FINOPS</span>
+            </li>
+          </ol>
+        </div>
+
         <div class="skills-grid">
           <article class="skill-card">
             <div class="skill-top">
@@ -691,6 +836,40 @@
             Minimal, zero-dependency stdio MCP servers extracted from my own AI builds &mdash;
             drop them into any agent workflow to enforce spend caps and human approval gates in code.
           </p>
+        </div>
+
+        <!-- Option 3: Live Decision Trace Preview -->
+        <div class="trace-card" id="mcp-trace" aria-label="Example deterministic preflight decision trace">
+          <div class="trace-bar">
+            <span class="trace-title">runtime-trace &middot; deterministic preflight</span>
+            <button type="button" class="trace-replay" id="trace-replay-btn">Replay</button>
+          </div>
+          <ol class="trace-lines">
+            <li class="trace-line">
+              <span class="trace-idx">01</span>
+              <span class="trace-step">pii_redact</span>
+              <span class="trace-val">2 identifiers masked before model call</span>
+              <span class="trace-tag">CODE</span>
+            </li>
+            <li class="trace-line">
+              <span class="trace-idx">02</span>
+              <span class="trace-step">budget_guard</span>
+              <span class="trace-val">$0.004 reserved / $0.050 session cap</span>
+              <span class="trace-tag">PASS</span>
+            </li>
+            <li class="trace-line">
+              <span class="trace-idx">03</span>
+              <span class="trace-step">risk_tier</span>
+              <span class="trace-val">TIER_2_WRITE_HITL &rarr; awaiting token</span>
+              <span class="trace-tag">HITL</span>
+            </li>
+            <li class="trace-line">
+              <span class="trace-idx">04</span>
+              <span class="trace-step">model_route</span>
+              <span class="trace-val">small open-weight &rarr; frontier fallback</span>
+              <span class="trace-tag">FINOPS</span>
+            </li>
+          </ol>
         </div>
 
         <div class="skills-grid">
@@ -877,6 +1056,6 @@ approve -&gt; single-use token -&gt; replay denied</code></pre>
     </div>
   </dialog>
 
-  <script src="./app.js" defer></script>
+  <script src="./app.js?v=2" defer></script>
 </body>
 </html>
