@@ -38,6 +38,10 @@
 - [evidence-only-portfolio-builder](https://github.com/vinailead/agent-skills/blob/main/skills/evidence-only-portfolio-builder/SKILL.md): Style-agnostic static portfolio builder enforcing claims = evidence, accessibility, SEO, and LLM discoverability.
 - [deterministic-filter-designer](https://github.com/vinailead/agent-skills/blob/main/skills/deterministic-filter-designer/SKILL.md): Decision matrix and test template for placing deterministic code guards before and after LLM calls.
 
+## Open-Source MCP Servers
+- [budget-guard-mcp](https://github.com/vinailead/budget-guard-mcp): Zero-dependency stdio MCP server for fail-closed, exact-Decimal LLM spend governance (preflight reservation, reconciliation, unbilled release).
+- [risk-tiered-hitl-mcp](https://github.com/vinailead/risk-tiered-hitl-mcp): Zero-dependency stdio MCP server enforcing TIER_0_READ / TIER_1_DRAFT / TIER_2_WRITE_HITL locks, single-use approval tokens, and SHA-256 hash-chained audit trails.
+
 ## Education & Certifications
 - MBA, The University of Sheffield, United Kingdom (2008–2009)
 - B.Sc. Information Technology, Arulmigu Palani Andavar College of Arts & Culture, India (2000–2003)

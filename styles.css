@@ -828,6 +828,30 @@ code {
   font-size: inherit;
 }
 
+.mcp-section {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.mini-code {
+  margin: 0.25rem 0 0 0;
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--radius-sm);
+  background: var(--ink);
+  color: #f4f4f5;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+
+.mini-code code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  font-size: inherit;
+}
+
 /* Contact */
 .contact-card {
   background: var(--surface);
