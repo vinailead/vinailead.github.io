@@ -1053,6 +1053,29 @@ code {
 .footer-meta p {
   font-size: 0.86rem;
   color: var(--ink-muted);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.footer-sep {
+  color: #a1a1aa;
+  user-select: none;
+}
+
+.footer-credit {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--ink-muted);
+}
+
+.footer-credit .material-symbols-outlined {
+  font-size: 16px;
+  line-height: 1;
+  color: var(--ink);
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
 }
 
 .footer-note {
