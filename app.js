@@ -1,8 +1,8 @@
 (() => {
   'use strict';
 
-  const DEFAULT_RESUME_URL = './assets/VinothN_CV.pdf';
-  const DEFAULT_RESUME_NAME = 'VinothN_CV.pdf';
+  const DEFAULT_RESUME_URL = './assets/VinothN_Resume.pdf';
+  const DEFAULT_RESUME_NAME = 'VinothN_Resume.pdf';
   const MAX_PDF_BYTES = 10 * 1024 * 1024; // 10 MiB
 
   // Update footer year safely using textContent
