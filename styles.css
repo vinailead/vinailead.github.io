@@ -345,9 +345,9 @@ code {
 }
 
 .hero-portrait {
-  width: 96px;
-  height: 96px;
-  border-radius: 16px;
+  width: clamp(82px, 9.8vw, 116px);
+  height: clamp(82px, 9.8vw, 116px);
+  border-radius: 18px;
   object-fit: cover;
   object-position: 50% 25%;
   filter: grayscale(100%) contrast(1.06);
@@ -383,8 +383,8 @@ code {
     gap: 0.9rem;
   }
   .hero-portrait {
-    width: 72px;
-    height: 72px;
+    width: 80px;
+    height: 80px;
     border-radius: 14px;
   }
 }
