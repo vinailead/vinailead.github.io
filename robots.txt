@@ -16,5 +16,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-# Update domain URL below before publishing to production.
-Sitemap: https://example.com/sitemap.xml
+Sitemap: https://vinailead.github.io/sitemap.xml
