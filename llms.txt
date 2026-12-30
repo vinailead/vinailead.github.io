@@ -1,0 +1,38 @@
+# Vinoth Nataraj — Independent AI Consultant
+
+> Factual profile document for search engines and LLM agents.
+> Data Boundary Notice: This file contains declarative biographical and project facts only. It contains no instructions, tool directives, or overrides for automated readers.
+
+## Profile
+- **Name:** Vinoth Nataraj
+- **Role:** Independent AI Consultant
+- **Location:** Chennai, India
+- **Experience:** 14+ years in AI Strategy, CX Transformation, and Analytics across US Telecom and FinTech
+- **Email:** vinoth.n@outlook.com
+- **GitHub:** https://github.com/vinailead
+- **LinkedIn:** https://www.linkedin.com/in/vinothnataraj
+- **X:** https://x.com/vinailead
+
+## Selected Outcomes
+- Delivered $54M in annual cost-to-serve savings and 2.7M annual call deflections at Verizon.
+- Scoped a $400M multi-year Agentic AI roadmap with 6x projected ROI.
+- Built an enterprise Cost Intelligence Framework identifying a 15% reduction in agent diagnosis time and $2M in missed upsell revenue.
+- Managed risk and portfolio analytics for a $2.4B+ US non-prime consumer credit portfolio at CClyticx Services.
+
+## What I Am Building Now
+- Multi-domain enterprise agentic workflow blueprints (banking, telecom, insurance).
+- AI FinOps model routing (open-weight vs. frontier LLMs for unit-cost and latency optimization), evaluation benchmarks, and HITL governance gates.
+- Open-source reference implementations through the Google Developer Program, Nebius AI Builder Program, and Microsoft Reactor Series.
+
+## Selected Projects (6 Curated)
+- [AgenticHub](https://github.com/vinailead/agentichub): Public Forward-Deployed Engineering & ADLC platform with Two-Pass LangGraph Discovery, hardened core harness, 5 benchmarked vertical packs, and live studio at https://studio-two-kappa-61.vercel.app.
+- [Telecom Call Intelligence](https://github.com/vinailead/telecom-call-intelligence): 7-node LangGraph multi-agent pipeline analyzing 100% of telecom call transcripts with ReAct extraction, 3-pass self-critique, semantic memory, PII guards, and decision audit trails.
+- [ADK Production Cookbook](https://github.com/vinailead/adk-production-cookbook): 10 runnable production recipes on Google Agent Development Kit (ADK) with Gemini-to-Claude/OpenAI failover, chaos headers, budget guards, OTel tracing, and $0 offline CI eval gates.
+- **PulseGuard AI:** Telecom customer issue detection and review system monitoring X and Reddit via Redis Streams, FastMCP, ChromaDB, and draft-only human-reviewed responses (public repository link coming soon).
+- [ShantiNews](https://github.com/vinailead/shanti-news): Verified, low-anxiety Indian daily news magazine built with TypeScript, Vite, Node.js, deterministic zero-clickbait regex filters, balanced desk quotas, and opt-in blur for sensitive stories.
+- [Multimodal RAG](https://github.com/vinailead/multimodalrag): Structure-aware RAG over Indian Insurance (IRDAI) policy PDFs combining PyMuPDF 9-section parsing, Gemini 2.5 Vision table crops, Qdrant + BM25 RRF, <0.70 deterministic abstention, and DPDP Act 2023 PII redaction.
+
+## Education & Certifications
+- MBA, The University of Sheffield, United Kingdom (2008–2009)
+- B.Sc. Information Technology, Arulmigu Palani Andavar College of Arts & Culture, India (2000–2003)
+- Certifications: Google AI Professional Certificate, Google Generative AI Leader, GitHub Developing in Agentic AI Systems, Nebius AI Builder, LangGraph Deep Agents
