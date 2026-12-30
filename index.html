@@ -30,7 +30,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,400,0,0&icon_names=arrow_outward,badge,build,call,check,close,content_copy,description,download,history,hub,insights,layers,menu_book,monitoring,newspaper,restart_alt,school,upload_file,verified">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,400,0,0&icon_names=arrow_outward,badge,build,call,check,close,content_copy,description,download,filter_alt,history,hub,insights,layers,menu_book,monitoring,newspaper,restart_alt,school,shield,terminal,upload_file,verified">
 
   <link rel="stylesheet" href="./styles.css">
 
@@ -91,6 +91,7 @@
         <ul>
           <li><a href="#about">About</a></li>
           <li><a href="#projects">Projects</a></li>
+          <li><a href="#skills">SKILLs.md</a></li>
           <li><button type="button" class="nav-button" id="nav-resume-btn" command="show-modal" commandfor="resume-dialog">Resume</button></li>
           <li><a href="#contact" class="nav-cta">Contact</a></li>
         </ul>
@@ -540,6 +541,135 @@
               </a>
             </div>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Open-Source SKILLs.md Section -->
+    <section id="skills" class="section" aria-labelledby="skills-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Open-Source SKILLs.md</p>
+          <h2 id="skills-heading">Skills built from learning</h2>
+          <p class="section-subtitle">
+            Standalone, vendor-neutral <code>SKILL.md</code> playbooks distilled from shipping
+            AI systems and web apps &mdash; free of personal branding and MIT licensed for any
+            coding agent or team.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <article class="skill-card">
+            <div class="skill-top">
+              <div class="project-icon-wrap" aria-hidden="true">
+                <span class="material-symbols-outlined">shield</span>
+              </div>
+              <span class="project-domain">ADLC Gate</span>
+            </div>
+            <h3>adlc-security-and-eval-gate</h3>
+            <dl class="project-details">
+              <div>
+                <dt>What it does</dt>
+                <dd>Runs a pre-ship audit for AI and agent repos: secret/PII scans, offline $0 mock/eval checks, and code-level guardrail audits (budget caps, HITL write-locks, schema validation).</dd>
+              </div>
+              <div>
+                <dt>How to use</dt>
+                <dd>Drop into your skills folder or paste into <code>AGENTS.md</code>; invoke before merging a release or open-sourcing an agent repo.</dd>
+              </div>
+            </dl>
+            <div class="project-links">
+              <a class="link-primary" href="https://github.com/vinailead/agent-skills/blob/main/skills/adlc-security-and-eval-gate/SKILL.md" target="_blank" rel="noopener noreferrer">
+                View SKILL.md
+                <span class="material-symbols-outlined icon-xs" aria-hidden="true">arrow_outward</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-top">
+              <div class="project-icon-wrap" aria-hidden="true">
+                <span class="material-symbols-outlined">terminal</span>
+              </div>
+              <span class="project-domain">Web Security</span>
+            </div>
+            <h3>prompt-injection-safe-web</h3>
+            <dl class="project-details">
+              <div>
+                <dt>What it does</dt>
+                <dd>Reduces XSS and prompt-injection attack surfaces on websites and <code>llms.txt</code>: removes hidden instruction sinks, bans unsafe DOM APIs, and ships strict CSP header templates.</dd>
+              </div>
+              <div>
+                <dt>How to use</dt>
+                <dd>Run when building or auditing public web pages, docs portals, or machine-readable profile files read by crawlers and LLMs.</dd>
+              </div>
+            </dl>
+            <div class="project-links">
+              <a class="link-primary" href="https://github.com/vinailead/agent-skills/blob/main/skills/prompt-injection-safe-web/SKILL.md" target="_blank" rel="noopener noreferrer">
+                View SKILL.md
+                <span class="material-symbols-outlined icon-xs" aria-hidden="true">arrow_outward</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-top">
+              <div class="project-icon-wrap" aria-hidden="true">
+                <span class="material-symbols-outlined">description</span>
+              </div>
+              <span class="project-domain">Static Web</span>
+            </div>
+            <h3>evidence-only-portfolio-builder</h3>
+            <dl class="project-details">
+              <div>
+                <dt>What it does</dt>
+                <dd>Builds zero-bloat, accessible, SEO and LLM-searchable static sites strictly from verified artifacts &mdash; enforcing <em>claims = evidence</em> so URLs and metrics are never fabricated.</dd>
+              </div>
+              <div>
+                <dt>How to use</dt>
+                <dd>Point your coding agent at a resume or repo folder and invoke this skill to generate semantic HTML, native dialogs, <code>llms.txt</code>, and <code>robots.txt</code>.</dd>
+              </div>
+            </dl>
+            <div class="project-links">
+              <a class="link-primary" href="https://github.com/vinailead/agent-skills/blob/main/skills/evidence-only-portfolio-builder/SKILL.md" target="_blank" rel="noopener noreferrer">
+                View SKILL.md
+                <span class="material-symbols-outlined icon-xs" aria-hidden="true">arrow_outward</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-top">
+              <div class="project-icon-wrap" aria-hidden="true">
+                <span class="material-symbols-outlined">filter_alt</span>
+              </div>
+              <span class="project-domain">Architecture</span>
+            </div>
+            <h3>deterministic-filter-designer</h3>
+            <dl class="project-details">
+              <div>
+                <dt>What it does</dt>
+                <dd>Provides a decision matrix and test template for placing deterministic code (schema checks, regex filters, exact math, abstention thresholds, approval locks) around LLM calls.</dd>
+              </div>
+              <div>
+                <dt>How to use</dt>
+                <dd>Use during AI pipeline design or code review to replace fragile prompt-only rules with fast, testable invariants.</dd>
+              </div>
+            </dl>
+            <div class="project-links">
+              <a class="link-primary" href="https://github.com/vinailead/agent-skills/blob/main/skills/deterministic-filter-designer/SKILL.md" target="_blank" rel="noopener noreferrer">
+                View SKILL.md
+                <span class="material-symbols-outlined icon-xs" aria-hidden="true">arrow_outward</span>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <div class="skills-install">
+          <div class="skills-install-copy">
+            <strong>Use any skill in seconds</strong>
+            <p>Works with Antigravity, Claude Code, Codex, Cursor, or any agent that loads <code>SKILL.md</code>.</p>
+          </div>
+          <pre class="install-code" role="region" aria-label="Install open-source skills command" tabindex="0"><code>git clone https://github.com/vinailead/agent-skills.git &amp;&amp; cp -r agent-skills/skills/* ~/.agents/skills/</code></pre>
         </div>
       </div>
     </section>

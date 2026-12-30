@@ -744,6 +744,90 @@ code {
   color: var(--ink-muted);
 }
 
+/* Open-Source SKILLs.md Section */
+#skills {
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.skill-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.skill-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.skill-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.skill-card h3 {
+  font-family: var(--font-mono);
+  font-size: 1.02rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.9rem;
+}
+
+.skills-install {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1.5rem;
+}
+
+.skills-install-copy strong {
+  color: var(--ink);
+  font-size: 0.95rem;
+}
+
+.skills-install-copy p {
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+  margin-top: 0.15rem;
+}
+
+.install-code {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-sm);
+  background: var(--ink);
+  color: #f4f4f5;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.install-code code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  font-size: inherit;
+}
+
 /* Contact */
 .contact-card {
   background: var(--surface);
@@ -1030,7 +1114,8 @@ dialog::backdrop {
 @media (max-width: 720px) {
   .about-pillars,
   .credentials-strip,
-  .projects-grid {
+  .projects-grid,
+  .skills-grid {
     grid-template-columns: 1fr;
   }
   .timeline-item {
