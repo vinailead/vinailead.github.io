@@ -29,7 +29,7 @@
 - [Telecom Call Intelligence](https://github.com/vinailead/telecom-call-intelligence): 7-node LangGraph multi-agent pipeline analyzing 100% of telecom call transcripts with ReAct extraction, 3-pass self-critique, semantic memory, PII guards, and decision audit trails.
 - [ADK Production Cookbook](https://github.com/vinailead/adk-production-cookbook): 10 runnable production recipes on Google Agent Development Kit (ADK) with Gemini-to-Claude/OpenAI failover, chaos headers, budget guards, OTel tracing, and $0 offline CI eval gates.
 - **PulseGuard AI:** Telecom customer issue detection and review system monitoring X and Reddit via Redis Streams, FastMCP, ChromaDB, and draft-only human-reviewed responses (public repository link coming soon).
-- [ShantiNews](https://github.com/vinailead/shanti-news): Verified, low-anxiety Indian daily news magazine built with TypeScript, Vite, Node.js, deterministic zero-clickbait regex filters, balanced desk quotas, and opt-in blur for sensitive stories.
+- [ShantiNews](https://github.com/vinailead/shanti-news): Verified, low-anxiety Indian daily news magazine built with TypeScript, Vite, Node.js, deterministic zero-clickbait regex filters, balanced desk quotas, and opt-in blur for sensitive stories. Static zero-API-key demo snapshot at https://vinailead.github.io/demos/shanti-news/.
 - [Multimodal RAG](https://github.com/vinailead/multimodalrag): Structure-aware RAG over Indian Insurance (IRDAI) policy PDFs combining PyMuPDF 9-section parsing, Gemini 2.5 Vision table crops, Qdrant + BM25 RRF, <0.70 deterministic abstention, and DPDP Act 2023 PII redaction.
 
 ## Open-Source myToolkit

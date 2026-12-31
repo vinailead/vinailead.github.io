@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ShantiNews — Static Demo Snapshot</title>
+  <meta name="description" content="Static, zero-API-key demo snapshot of ShantiNews: verified, low-anxiety Indian daily news edition with deterministic zero-clickbait filtering, editorial quotas, and opt-in blur veils.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="snapshot-banner" role="region" aria-label="Demo snapshot notice">
+    <div class="container banner-inner">
+      <div class="banner-status">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span><strong>Static Demo Snapshot</strong> &middot; Zero live API calls &middot; Zero API keys &middot; Zero tracking</span>
+      </div>
+      <div class="banner-actions">
+        <a href="../../" class="banner-link">&larr; Back to Portfolio</a>
+        <a href="https://github.com/vinailead/shanti-news" target="_blank" rel="noopener noreferrer" class="banner-link banner-link-strong">Inspect Code &#8599;</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">श</span>
+        <div>
+          <h1 class="brand-title">Shanti News <span class="brand-devanagari" lang="hi">शान्ति</span></h1>
+          <p class="brand-tagline">Verified, low-anxiety Indian daily edition &middot; Deterministic zero-clickbait pipeline</p>
+        </div>
+      </div>
+      <div class="edition-meta">
+        <span class="meta-pill">Edition Snapshot</span>
+        <span class="meta-sub" id="edition-date">Static Curated Digest</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Editorial Balance Quota Strip -->
+    <section class="quota-bar" aria-label="Edition editorial balance quotas">
+      <div class="quota-item">
+        <span class="quota-label">Constructive Stories</span>
+        <span class="quota-value" id="quota-constructive">0</span>
+        <span class="quota-rule">Target &ge; 2</span>
+      </div>
+      <div class="quota-item">
+        <span class="quota-label">Sensitive (Veiled)</span>
+        <span class="quota-value" id="quota-sensitive">0</span>
+        <span class="quota-rule">Cap &le; 3</span>
+      </div>
+      <div class="quota-item">
+        <span class="quota-label">Distinct Desks</span>
+        <span class="quota-value" id="quota-desks">0</span>
+        <span class="quota-rule">Target &ge; 4</span>
+      </div>
+      <div class="quota-item">
+        <span class="quota-label">Verified Publishers</span>
+        <span class="quota-value">100%</span>
+        <span class="quota-rule">Allowlist only</span>
+      </div>
+    </section>
+
+    <!-- Desk Filter Pills -->
+    <nav class="desk-nav" aria-label="Filter edition by desk">
+      <div class="desk-pills" id="desk-pills" role="group" aria-label="News desks"></div>
+    </nav>
+
+    <!-- Lead Story -->
+    <section id="lead-section" class="lead-section" aria-label="Lead story"></section>
+
+    <!-- Story Grid -->
+    <section aria-label="Daily edition stories">
+      <div class="section-heading">
+        <h2 id="grid-heading">Curated Edition</h2>
+        <span class="section-count" id="story-count"></span>
+      </div>
+      <div class="story-grid" id="story-grid"></div>
+    </section>
+
+    <!-- Deterministic Zero-Clickbait Sandbox -->
+    <section class="sandbox-card" aria-labelledby="sandbox-title">
+      <div class="sandbox-header">
+        <div>
+          <p class="sandbox-eyebrow">Deterministic Guardrail &middot; Client-Side Only</p>
+          <h2 id="sandbox-title">Test the Zero-Clickbait &amp; Moderation Filter</h2>
+          <p class="sandbox-desc">
+            Runs the exact regex and heuristic checks from <code>src/services/pipeline.ts</code> directly in your browser &mdash; no LLM calls and no network requests.
+          </p>
+        </div>
+      </div>
+
+      <div class="preset-row" role="group" aria-label="Sample headlines to test">
+        <button type="button" class="preset-btn" data-sample="SHOCKING! You won't believe what happened in Bengaluru!!">Clickbait sample</button>
+        <button type="button" class="preset-btn" data-sample="7 secrets revealed about GDP growth you MUST SEE">Listicle teaser</button>
+        <button type="button" class="preset-btn" data-sample="Fatal crash on highway leaves three dead, rescue underway">Sensitive event</button>
+        <button type="button" class="preset-btn" data-sample="ISRO completes lunar sample return mission design review">Calm headline</button>
+      </div>
+
+      <form class="sandbox-form" id="clickbait-form">
+        <label class="sr-only" for="headline-input">Headline to test</label>
+        <input
+          id="headline-input"
+          class="sandbox-input"
+          type="text"
+          maxlength="240"
+          placeholder="Paste or type any headline to evaluate..."
+          value="SHOCKING! You won't believe what happened in Bengaluru!!"
+        >
+        <button type="submit" class="btn-primary">Run Filter</button>
+      </form>
+
+      <div class="sandbox-result" id="sandbox-result" aria-live="polite"></div>
+    </section>
+
+    <!-- End-of-Edition Closure Marker -->
+    <footer class="edition-end" aria-label="End of edition">
+      <p class="end-ornament" aria-hidden="true">&#10022;</p>
+      <h2>You are all caught up for today&rsquo;s edition.</h2>
+      <p>No infinite scroll. No algorithmic rabbit holes. Every story comes from a named verified publisher in this offline snapshot.</p>
+      <div class="end-links">
+        <a href="https://github.com/vinailead/shanti-news" target="_blank" rel="noopener noreferrer" class="btn-outline">View Source on GitHub &#8599;</a>
+        <a href="../../" class="btn-outline">Return to Portfolio</a>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Native Story Detail Modal -->
+  <dialog id="story-dialog" class="story-dialog" aria-labelledby="dialog-headline">
+    <div class="dialog-top">
+      <span class="desk-badge" id="dialog-desk"></span>
+      <button type="button" class="dialog-close" id="dialog-close" aria-label="Close story preview">&times;</button>
+    </div>
+    <h2 id="dialog-headline" class="dialog-headline"></h2>
+    <p class="dialog-meta" id="dialog-meta"></p>
+    <p class="dialog-summary" id="dialog-summary"></p>
+
+    <div class="dialog-compare">
+      <div>
+        <span class="compare-label">Original headline</span>
+        <p class="compare-text" id="dialog-original"></p>
+      </div>
+      <div>
+        <span class="compare-label">Moderation verdict</span>
+        <p class="compare-text" id="dialog-moderation"></p>
+      </div>
+      <div>
+        <span class="compare-label">Also covered by</span>
+        <p class="compare-text" id="dialog-cluster"></p>
+      </div>
+    </div>
+
+    <div class="dialog-actions">
+      <a id="dialog-source-link" class="btn-primary" href="#" target="_blank" rel="noopener noreferrer">Open Original Publisher &#8599;</a>
+      <button type="button" class="btn-outline" id="dialog-done">Close</button>
+    </div>
+  </dialog>
+
+  <script src="./demo.js"></script>
+</body>
+</html>
