@@ -34,7 +34,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400..500,0,0&icon_names=account_tree,alt_route,arrow_outward,badge,build,call,check,close,content_copy,description,download,fact_check,filter_alt,handyman,history,hub,insights,layers,local_florist,menu_book,monitoring,newspaper,restart_alt,school,shield,target,terminal,tune,upload_file,verified">
 
-  <link rel="stylesheet" href="./styles.css?v=8">
+  <link rel="stylesheet" href="./styles.css?v=9">
 
   <!-- Structured Data (JSON-LD) for Search Engines & LLMs -->
   <script type="application/ld+json">
@@ -739,6 +739,30 @@
             <span class="toolkit-subgroup-note">Zero-dependency stdio servers &middot; Listed on Glama</span>
           </div>
 
+          <div class="router-card" id="model-router" aria-label="Animated model router switching between open-weight and frontier lanes">
+            <div class="router-top">
+              <span>model-router &middot; tiered hybrid dispatch</span>
+              <span class="router-status" id="router-status">OPEN-WEIGHT &middot; $0.00</span>
+            </div>
+            <svg class="router-svg" viewBox="0 0 640 104" aria-hidden="true">
+              <path id="rail-open" d="M 56 52 L 240 52 C 290 52, 290 24, 340 24 L 516 24" fill="none" stroke="#52525b" stroke-width="2" stroke-linecap="round"/>
+              <path id="rail-frontier" d="M 56 52 L 240 52 C 290 52, 290 80, 340 80 L 516 80" fill="none" stroke="#3f3f46" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round"/>
+              <circle cx="56" cy="52" r="9" fill="#18181b" stroke="#fafafa" stroke-width="2"/>
+              <text x="56" y="79" text-anchor="middle" fill="#a1a1aa" font-family="JetBrains Mono, monospace" font-size="10">TASK</text>
+              <circle cx="240" cy="52" r="4" fill="#fafafa"/>
+              <rect x="512" y="11" width="108" height="26" rx="6" fill="#18181b" stroke="#d4d4d8" stroke-width="1.5"/>
+              <text x="566" y="28" text-anchor="middle" fill="#fafafa" font-family="JetBrains Mono, monospace" font-size="10">OPEN-WEIGHT</text>
+              <rect x="512" y="67" width="108" height="26" rx="6" fill="#18181b" stroke="#71717a" stroke-width="1.5"/>
+              <text x="566" y="84" text-anchor="middle" fill="#e4e4e7" font-family="JetBrains Mono, monospace" font-size="10">FRONTIER</text>
+              <circle id="router-dot" cx="56" cy="52" r="5.5" fill="#ffffff"/>
+            </svg>
+            <div class="router-metrics">
+              <span>Local passes: <strong id="count-open">0</strong></span>
+              <span>Frontier escalations: <strong id="count-frontier">0</strong></span>
+              <span>Policy: <strong>code-first &rarr; open-weight &rarr; frontier</strong></span>
+            </div>
+          </div>
+
           <div class="trace-card" id="mcp-trace" aria-label="Example deterministic preflight decision trace">
           <div class="trace-bar">
             <span class="trace-title">runtime-trace &middot; deterministic preflight</span>
@@ -1100,6 +1124,6 @@ approve -&gt; single-use token -&gt; replay denied</code></pre>
     </div>
   </dialog>
 
-  <script src="./app.js?v=2" defer></script>
+  <script src="./app.js?v=3" defer></script>
 </body>
 </html>

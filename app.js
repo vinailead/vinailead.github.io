@@ -351,4 +351,75 @@
       traceObserver.observe(traceCard);
     }
   }
+
+  // Option 01: Model Router Switchboard (3 open-weight passes -> 1 frontier escalation)
+  const routerCard = document.getElementById('model-router');
+  const routerDot = document.getElementById('router-dot');
+  const openRail = document.getElementById('rail-open');
+  const frontierRail = document.getElementById('rail-frontier');
+  const routerStatus = document.getElementById('router-status');
+  const countOpenEl = document.getElementById('count-open');
+  const countFrontierEl = document.getElementById('count-frontier');
+
+  if (routerCard && routerDot && openRail && frontierRail && routerStatus && countOpenEl && countFrontierEl) {
+    let stepIdx = 0;
+    let openCount = 0;
+    let frontierCount = 0;
+    let routerStarted = false;
+
+    const runRouterTrip = () => {
+      const isFrontier = (stepIdx % 4 === 3);
+      stepIdx += 1;
+      const path = isFrontier ? frontierRail : openRail;
+      const len = path.getTotalLength();
+
+      openRail.setAttribute('stroke', isFrontier ? '#3f3f46' : '#d4d4d8');
+      frontierRail.setAttribute('stroke', isFrontier ? '#ffffff' : '#3f3f46');
+      routerStatus.textContent = isFrontier ? 'ESCALATED · FRONTIER' : 'OPEN-WEIGHT · $0.00';
+
+      if (prefersReducedMotion) {
+        routerDot.setAttribute('cx', '516');
+        routerDot.setAttribute('cy', isFrontier ? '80' : '24');
+        countOpenEl.textContent = '3';
+        countFrontierEl.textContent = '1';
+        return;
+      }
+
+      const start = performance.now();
+      const duration = 1400;
+      const frame = (now) => {
+        const t = Math.min(1, (now - start) / duration);
+        const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+        const pt = path.getPointAtLength(eased * len);
+        routerDot.setAttribute('cx', pt.x.toFixed(1));
+        routerDot.setAttribute('cy', pt.y.toFixed(1));
+        if (t < 1) {
+          window.requestAnimationFrame(frame);
+        } else {
+          if (isFrontier) {
+            frontierCount += 1;
+            countFrontierEl.textContent = String(frontierCount);
+          } else {
+            openCount += 1;
+            countOpenEl.textContent = String(openCount);
+          }
+          window.setTimeout(runRouterTrip, 750);
+        }
+      };
+      window.requestAnimationFrame(frame);
+    };
+
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+      runRouterTrip();
+    } else {
+      const routerObserver = new IntersectionObserver((entries, obs) => {
+        if (!routerStarted && entries.some((e) => e.isIntersecting)) {
+          routerStarted = true;
+          runRouterTrip();
+          obs.disconnect();
+        }
+      }, { threshold: 0.2 });
+      routerObserver.observe(routerCard);
+    }
+  }
 })();
