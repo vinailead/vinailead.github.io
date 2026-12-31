@@ -1,0 +1,67 @@
+{
+  "title": "Telecom Call Intelligence + cci.ai",
+  "duration_seconds": 67.3,
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "generated_at": "2026-12-31",
+  "chapters": [
+    {
+      "id": "cost-to-serve",
+      "label": "1. Cost Breakdown",
+      "url": "telecom-call-intelligence.streamlit.app",
+      "product": "tci",
+      "time": 0.0
+    },
+    {
+      "id": "phase-breakdown",
+      "label": "2. Call Phase Breakdown",
+      "url": "telecom-call-intelligence.streamlit.app",
+      "product": "tci",
+      "time": 4.7
+    },
+    {
+      "id": "automation-strategy",
+      "label": "3. Automation & Savings",
+      "url": "telecom-call-intelligence.streamlit.app",
+      "product": "tci",
+      "time": 15.0
+    },
+    {
+      "id": "tokens-cost",
+      "label": "4. Tokens & Cost",
+      "url": "telecom-call-intelligence.streamlit.app",
+      "product": "tci",
+      "time": 24.5
+    },
+    {
+      "id": "kpis-extracted",
+      "label": "5. KPIs Extracted",
+      "url": "telecom-call-intelligence.streamlit.app",
+      "product": "tci",
+      "time": 30.5
+    },
+    {
+      "id": "cci-live-run",
+      "label": "6. cci.ai 6-Agent Run",
+      "url": "cci.ai / live-demo",
+      "product": "cci",
+      "time": 37.3
+    },
+    {
+      "id": "cci-results",
+      "label": "7. Phase & Playbook",
+      "url": "cci.ai / results",
+      "product": "cci",
+      "time": 52.1
+    },
+    {
+      "id": "cci-architecture",
+      "label": "8. Architecture & Cost",
+      "url": "cci.ai / architecture",
+      "product": "cci",
+      "time": 60.2
+    }
+  ]
+}

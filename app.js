@@ -12,20 +12,25 @@
   }
 
   // Fallback for browsers without Invoker Commands (`command`/`commandfor`)
-  const dialog = document.getElementById('resume-dialog');
-  if (dialog && !('commandForElement' in HTMLButtonElement.prototype)) {
-    const openers = document.querySelectorAll('[command="show-modal"][commandfor="resume-dialog"]');
+  if (!('commandForElement' in HTMLButtonElement.prototype)) {
+    const openers = document.querySelectorAll('[command="show-modal"][commandfor]');
     for (const btn of openers) {
-      btn.addEventListener('click', () => dialog.showModal());
+      btn.addEventListener('click', () => {
+        const target = document.getElementById(btn.getAttribute('commandfor') || '');
+        if (target && typeof target.showModal === 'function') target.showModal();
+      });
     }
-    const closers = document.querySelectorAll('[command="close"][commandfor="resume-dialog"]');
+    const closers = document.querySelectorAll('[command="close"][commandfor]');
     for (const btn of closers) {
-      btn.addEventListener('click', () => dialog.close());
+      btn.addEventListener('click', () => {
+        const target = document.getElementById(btn.getAttribute('commandfor') || '');
+        if (target && typeof target.close === 'function') target.close();
+      });
     }
   }
 
   // Fallback light-dismiss for browsers without `closedby` (e.g., Safari)
-  if (dialog && !('closedBy' in HTMLDialogElement.prototype)) {
+  if (!('closedBy' in HTMLDialogElement.prototype)) {
     const isOutside = (event, target) => {
       const rect = target.getBoundingClientRect();
       return (
@@ -36,17 +41,21 @@
       );
     };
 
-    let pressedOutside = false;
-    dialog.addEventListener('pointerdown', (event) => {
-      pressedOutside = isOutside(event, dialog);
-    });
-    dialog.addEventListener('pointerup', (event) => {
-      if (pressedOutside && isOutside(event, dialog)) {
-        dialog.close();
-      }
-      pressedOutside = false;
-    });
+    for (const dlg of document.querySelectorAll('dialog[closedby="any"]')) {
+      let pressedOutside = false;
+      dlg.addEventListener('pointerdown', (event) => {
+        pressedOutside = isOutside(event, dlg);
+      });
+      dlg.addEventListener('pointerup', (event) => {
+        if (pressedOutside && isOutside(event, dlg)) {
+          dlg.close();
+        }
+        pressedOutside = false;
+      });
+    }
   }
+
+  const dialog = document.getElementById('resume-dialog');
 
   // Resume Upload & Download (strict client-side validation, zero server upload)
   const uploadInput = document.getElementById('resume-upload-input');
@@ -421,5 +430,129 @@
       }, { threshold: 0.2 });
       routerObserver.observe(routerCard);
     }
+  }
+
+  // Interactive Browser Demo Modal (Telecom Call Intelligence + cci.ai)
+  const demoDialog = document.getElementById('telecom-demo-dialog');
+  const demoVideo = document.getElementById('telecom-demo-video');
+  const demoUrlBar = document.getElementById('demo-url-bar');
+  const demoProductBadge = document.getElementById('demo-product-badge');
+  const demoChaptersWrap = document.getElementById('demo-chapters');
+  const demoMetaEl = document.getElementById('demo-snapshot-meta');
+
+  if (demoDialog && demoVideo && demoChaptersWrap) {
+    const formatTime = (sec) => {
+      const total = Math.max(0, Math.floor(Number(sec) || 0));
+      const m = Math.floor(total / 60);
+      const s = total % 60;
+      return `${m}:${String(s).padStart(2, '0')}`;
+    };
+
+    const productLabel = (product) => (product === 'cci' ? 'cci.ai Engine' : 'TCI Dashboard');
+
+    let chapterButtons = Array.from(demoChaptersWrap.querySelectorAll('.demo-chapter-btn'));
+    let chapters = chapterButtons.map((btn) => ({
+      id: btn.dataset.id || '',
+      label: btn.dataset.label || btn.textContent?.trim() || '',
+      url: btn.dataset.url || '',
+      product: btn.dataset.product || 'tci',
+      time: Number(btn.dataset.time) || 0,
+    }));
+
+    let activeIdx = 0;
+
+    const setActiveChapter = (idx) => {
+      if (idx < 0 || idx >= chapters.length) return;
+      activeIdx = idx;
+      const ch = chapters[idx];
+      chapterButtons.forEach((btn, i) => {
+        const active = i === idx;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+      if (demoUrlBar && ch.url) demoUrlBar.textContent = ch.url;
+      if (demoProductBadge) demoProductBadge.textContent = productLabel(ch.product);
+    };
+
+    const bindChapterButtons = () => {
+      chapterButtons.forEach((btn, idx) => {
+        btn.addEventListener('click', () => {
+          const ch = chapters[idx];
+          if (!ch) return;
+          demoVideo.currentTime = ch.time;
+          setActiveChapter(idx);
+          demoVideo.play().catch(() => {});
+        });
+      });
+    };
+
+    const renderChapters = (items) => {
+      demoChaptersWrap.textContent = '';
+      chapterButtons = items.map((ch, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'demo-chapter-btn';
+        btn.dataset.id = ch.id;
+        btn.dataset.label = ch.label;
+        btn.dataset.url = ch.url;
+        btn.dataset.product = ch.product;
+        btn.dataset.time = String(ch.time);
+        btn.setAttribute('aria-pressed', idx === 0 ? 'true' : 'false');
+
+        const textSpan = document.createElement('span');
+        textSpan.textContent = ch.label;
+        const timeSpan = document.createElement('span');
+        timeSpan.className = 'demo-chapter-time';
+        timeSpan.textContent = formatTime(ch.time);
+
+        btn.appendChild(textSpan);
+        btn.appendChild(timeSpan);
+        demoChaptersWrap.appendChild(btn);
+        return btn;
+      });
+      chapters = items;
+      bindChapterButtons();
+      setActiveChapter(0);
+    };
+
+    bindChapterButtons();
+    setActiveChapter(0);
+
+    // Hydrate exact timestamps from chapters.json (same-origin, CSP-safe)
+    fetch('./assets/demos/chapters.json')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!data || !Array.isArray(data.chapters) || data.chapters.length === 0) return;
+        renderChapters(data.chapters);
+        if (demoMetaEl && data.generated_at) {
+          const dur = data.duration_seconds ? ` · ${formatTime(data.duration_seconds)}` : '';
+          demoMetaEl.textContent = `Automated Playwright recording · Captured ${data.generated_at}${dur}`;
+        }
+      })
+      .catch(() => {});
+
+    demoVideo.addEventListener('timeupdate', () => {
+      const t = demoVideo.currentTime;
+      let idx = 0;
+      for (let i = 0; i < chapters.length; i += 1) {
+        if (t >= chapters[i].time - 0.15) idx = i;
+      }
+      if (idx !== activeIdx) setActiveChapter(idx);
+    });
+
+    const handleOpen = () => {
+      if (!prefersReducedMotion) {
+        demoVideo.play().catch(() => {});
+      }
+    };
+
+    const observer = new MutationObserver(() => {
+      if (demoDialog.hasAttribute('open')) handleOpen();
+    });
+    observer.observe(demoDialog, { attributes: true, attributeFilter: ['open'] });
+
+    demoDialog.addEventListener('close', () => {
+      demoVideo.pause();
+    });
   }
 })();

@@ -1238,6 +1238,167 @@ dialog::backdrop {
   text-align: center;
 }
 
+/* Native Modal Dialog — Telecom Call Intelligence + cci.ai Browser Demo */
+.demo-dialog {
+  width: min(1100px, 94vw);
+  max-height: 92vh;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 24px 60px -12px rgba(15, 23, 42, 0.32);
+  margin: auto;
+  overflow: hidden;
+}
+
+.demo-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.demo-dialog-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1rem 1.25rem 1.15rem;
+  background: var(--bg);
+  overflow-y: auto;
+}
+
+.demo-browser-frame {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--ink);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.demo-browser-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.55rem 0.9rem;
+  background: #18181b;
+  border-bottom: 1px solid #27272a;
+}
+
+.demo-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+}
+
+.demo-dots span {
+  width: 9px;
+  height: 9px;
+  border-radius: var(--radius-pill);
+  background: #3f3f46;
+}
+
+.demo-url-bar {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: #e4e4e7;
+  background: #09090b;
+  border: 1px solid #27272a;
+  border-radius: 6px;
+  padding: 0.24rem 0.65rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.demo-product-badge {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-pill);
+  background: #27272a;
+  color: #fafafa;
+  border: 1px solid #3f3f46;
+}
+
+.demo-video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: #09090b;
+}
+
+.demo-chapters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.demo-chapter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: 0.38rem 0.8rem;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.demo-chapter-btn:hover {
+  border-color: var(--border-strong);
+  color: var(--ink);
+}
+
+.demo-chapter-btn.is-active {
+  background: var(--ink);
+  color: #fafafa;
+  border-color: var(--ink);
+}
+
+.demo-chapter-time {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  opacity: 0.72;
+}
+
+.demo-footer-note {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.link-btn {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+@media (max-width: 720px) {
+  .demo-product-badge {
+    display: none;
+  }
+  .demo-dialog-body {
+    padding: 0.75rem;
+  }
+}
+
 /* Responsive */
 @media (max-width: 980px) {
   .projects-grid {

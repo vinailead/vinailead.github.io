@@ -32,9 +32,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400..500,0,0&icon_names=account_tree,alt_route,arrow_outward,badge,build,call,check,close,content_copy,description,download,fact_check,filter_alt,handyman,history,hub,insights,layers,local_florist,menu_book,monitoring,newspaper,restart_alt,school,shield,target,terminal,tune,upload_file,verified">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400..500,0,0&icon_names=account_tree,alt_route,arrow_outward,badge,build,call,check,close,content_copy,description,download,fact_check,filter_alt,handyman,history,hub,insights,layers,local_florist,menu_book,monitoring,newspaper,play_circle,restart_alt,school,shield,target,terminal,tune,upload_file,verified">
 
-  <link rel="stylesheet" href="./styles.css?v=10">
+  <link rel="stylesheet" href="./styles.css?v=11">
 
   <!-- Structured Data (JSON-LD) for Search Engines & LLMs -->
   <script type="application/ld+json">
@@ -512,7 +512,7 @@
               </div>
               <div>
                 <dt>Why</dt>
-                <dd>Analyses 100% of transcripts via a 7-node multi-agent pipeline with ReAct extraction, 3-pass self-critique, semantic memory, PII guards, and a full decision audit trail.</dd>
+                <dd>Analyses 100% of transcripts via a 7-node multi-agent pipeline with ReAct extraction, 3-pass self-critique, semantic memory, PII guards, and a full decision audit trail &mdash; paired with the cci.ai live single-call cost engine.</dd>
               </div>
             </dl>
             <div class="project-links">
@@ -521,6 +521,10 @@
                 GitHub
                 <span class="material-symbols-outlined icon-xs" aria-hidden="true">arrow_outward</span>
               </a>
+              <button type="button" class="link-secondary link-btn" command="show-modal" commandfor="telecom-demo-dialog">
+                <span class="material-symbols-outlined icon-xs" aria-hidden="true">play_circle</span>
+                Watch Demo
+              </button>
             </div>
           </article>
 
@@ -1124,6 +1128,93 @@ approve -&gt; single-use token -&gt; replay denied</code></pre>
     </div>
   </dialog>
 
-  <script src="./app.js?v=3" defer></script>
+  <!-- Native Modal Dialog: Telecom Call Intelligence + cci.ai Automated Walkthrough -->
+  <dialog id="telecom-demo-dialog" class="demo-dialog" closedby="any" aria-labelledby="telecom-demo-title">
+    <div class="dialog-header">
+      <div>
+        <h1 id="telecom-demo-title" class="dialog-title">Telecom Call Intelligence + cci.ai</h1>
+        <p class="dialog-subtitle">Automated browser walkthrough &middot; Portfolio Dashboard &amp; Live 6-Agent Engine</p>
+      </div>
+      <div class="dialog-header-actions">
+        <a class="btn btn-secondary btn-sm" href="https://telecom-call-intelligence.streamlit.app/" target="_blank" rel="noopener noreferrer">
+          Live Dashboard
+          <span class="material-symbols-outlined icon-xs" aria-hidden="true">arrow_outward</span>
+        </a>
+        <button type="button" class="icon-close-btn" id="demo-close-btn" command="close" commandfor="telecom-demo-dialog" aria-label="Close demo walkthrough">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="demo-dialog-body">
+      <div class="demo-browser-frame">
+        <div class="demo-browser-bar">
+          <div class="demo-dots" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <div class="demo-url-bar" id="demo-url-bar">telecom-call-intelligence.streamlit.app</div>
+          <span class="demo-product-badge" id="demo-product-badge">TCI Dashboard</span>
+        </div>
+
+        <video
+          id="telecom-demo-video"
+          class="demo-video"
+          muted
+          loop
+          playsinline
+          controls
+          preload="metadata"
+          poster="./assets/demos/telecom-cci-poster.webp"
+        >
+          <source src="./assets/demos/telecom-cci-demo.mp4" type="video/mp4">
+          Your browser does not support embedded MP4 video playback.
+        </video>
+      </div>
+
+      <div class="demo-chapters" id="demo-chapters" role="group" aria-label="Demo walkthrough chapters">
+        <button type="button" class="demo-chapter-btn is-active" data-id="cost-to-serve" data-label="1. Cost Breakdown" data-url="telecom-call-intelligence.streamlit.app" data-product="tci" data-time="0.0" aria-pressed="true">
+          <span>1. Cost Breakdown</span>
+          <span class="demo-chapter-time">0:00</span>
+        </button>
+        <button type="button" class="demo-chapter-btn" data-id="phase-breakdown" data-label="2. Call Phase Breakdown" data-url="telecom-call-intelligence.streamlit.app" data-product="tci" data-time="4.7" aria-pressed="false">
+          <span>2. Call Phase Breakdown</span>
+          <span class="demo-chapter-time">0:04</span>
+        </button>
+        <button type="button" class="demo-chapter-btn" data-id="automation-strategy" data-label="3. Automation &amp; Savings" data-url="telecom-call-intelligence.streamlit.app" data-product="tci" data-time="15.0" aria-pressed="false">
+          <span>3. Automation &amp; Savings</span>
+          <span class="demo-chapter-time">0:15</span>
+        </button>
+        <button type="button" class="demo-chapter-btn" data-id="tokens-cost" data-label="4. Tokens &amp; Cost" data-url="telecom-call-intelligence.streamlit.app" data-product="tci" data-time="24.5" aria-pressed="false">
+          <span>4. Tokens &amp; Cost</span>
+          <span class="demo-chapter-time">0:24</span>
+        </button>
+        <button type="button" class="demo-chapter-btn" data-id="kpis-extracted" data-label="5. KPIs Extracted" data-url="telecom-call-intelligence.streamlit.app" data-product="tci" data-time="30.5" aria-pressed="false">
+          <span>5. KPIs Extracted</span>
+          <span class="demo-chapter-time">0:30</span>
+        </button>
+        <button type="button" class="demo-chapter-btn" data-id="cci-live-run" data-label="6. cci.ai 6-Agent Run" data-url="cci.ai / live-demo" data-product="cci" data-time="37.3" aria-pressed="false">
+          <span>6. cci.ai 6-Agent Run</span>
+          <span class="demo-chapter-time">0:37</span>
+        </button>
+        <button type="button" class="demo-chapter-btn" data-id="cci-results" data-label="7. Phase &amp; Playbook" data-url="cci.ai / results" data-product="cci" data-time="52.1" aria-pressed="false">
+          <span>7. Phase &amp; Playbook</span>
+          <span class="demo-chapter-time">0:52</span>
+        </button>
+        <button type="button" class="demo-chapter-btn" data-id="cci-architecture" data-label="8. Architecture &amp; Cost" data-url="cci.ai / architecture" data-product="cci" data-time="60.2" aria-pressed="false">
+          <span>8. Architecture &amp; Cost</span>
+          <span class="demo-chapter-time">1:00</span>
+        </button>
+      </div>
+
+      <div class="demo-footer-note">
+        <span id="demo-snapshot-meta">Automated Playwright recording &middot; Captured 2026-12-31 &middot; 1:07</span>
+        <span>Deterministic demo mode ($0 API spend) &middot; Zero external video CDN</span>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="./app.js?v=4" defer></script>
 </body>
 </html>
