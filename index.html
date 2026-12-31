@@ -32,9 +32,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400..500,0,0&icon_names=account_tree,arrow_outward,badge,build,call,check,close,content_copy,description,download,fact_check,filter_alt,handyman,history,hub,insights,layers,local_florist,menu_book,monitoring,newspaper,restart_alt,school,shield,target,terminal,tune,upload_file,verified">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400..500,0,0&icon_names=account_tree,alt_route,arrow_outward,badge,build,call,check,close,content_copy,description,download,fact_check,filter_alt,handyman,history,hub,insights,layers,local_florist,menu_book,monitoring,newspaper,restart_alt,school,shield,target,terminal,tune,upload_file,verified">
 
-  <link rel="stylesheet" href="./styles.css?v=7">
+  <link rel="stylesheet" href="./styles.css?v=8">
 
   <!-- Structured Data (JSON-LD) for Search Engines & LLMs -->
   <script type="application/ld+json">
@@ -94,8 +94,7 @@
         <ul>
           <li><a href="#about">About</a></li>
           <li><a href="#projects">Projects</a></li>
-          <li><a href="#skills">SKILL.md</a></li>
-          <li><a href="#mcps">MCPs</a></li>
+          <li><a href="#toolkit"><em>my</em>Toolkit</a></li>
           <li><button type="button" class="nav-button" id="nav-resume-btn" command="show-modal" commandfor="resume-dialog">Resume</button></li>
           <li><a href="#contact" class="nav-cta">Contact</a></li>
         </ul>
@@ -681,21 +680,66 @@
       </div>
     </section>
 
-    <!-- Open-Source SKILL.md Section -->
-    <section id="skills" class="section" aria-labelledby="skills-heading">
+    <!-- Unified Open-Source myToolkit Section -->
+    <section id="toolkit" class="section section-muted" aria-labelledby="toolkit-heading">
       <div class="container">
         <div class="section-header">
-          <p class="section-kicker kicker-mixed">OPEN-SOURCE SKILL.md from my FACTORY</p>
-          <h2 id="skills-heading">Skills built from learning</h2>
+          <p class="section-kicker kicker-mixed">OPEN-SOURCE from my FACTORY</p>
+          <h2 id="toolkit-heading"><em>my</em>Toolkit</h2>
           <p class="section-subtitle">
-            Standalone, vendor-neutral <code>SKILL.md</code> playbooks distilled from my AI
-            system builds and web apps &mdash; free of personal branding and MIT licensed for
-            any coding agent or team.
+            Standalone, MIT-licensed assets distilled from my AI system builds &mdash;
+            free of personal branding so any team or coding agent can scope, enforce
+            guardrails, and ship cleanly.
           </p>
         </div>
 
-        <!-- Option 3: Live Decision Trace Preview -->
-        <div class="trace-card" id="mcp-trace" aria-label="Example deterministic preflight decision trace">
+        <div class="skills-grid">
+          <article class="skill-card skill-card-featured">
+            <div class="skill-top">
+              <div class="project-icon-wrap" aria-hidden="true">
+                <span class="material-symbols-outlined">alt_route</span>
+              </div>
+              <span class="project-domain project-domain-featured">Start Here &middot; Scoping</span>
+            </div>
+            <h3>ai-use-case-triage</h3>
+            <div class="featured-body">
+              <dl class="project-details">
+                <div>
+                  <dt>What it does</dt>
+                  <dd>Turns ambiguous &ldquo;we want to use AI for X&rdquo; requests into defensible <strong>build / wait / avoid</strong> decisions. Scores impact vs. total adoption cost, surfaces blocking unknowns before writing a single prompt, and decomposes each step into the simplest reliable actor.</dd>
+                </div>
+                <div>
+                  <dt>How to use</dt>
+                  <dd>Invoke during discovery, sprint scoping, or stakeholder intake &mdash; emits a structured triage plus an optional starter spec and 5&ndash;10 eval cases.</dd>
+                </div>
+              </dl>
+              <div class="actor-strip" aria-label="Model-last actor decomposition">
+                <div class="actor-strip-label">Model-last step classifier</div>
+                <div class="actor-pills">
+                  <span class="actor-pill"><span class="actor-num">01</span>DETERMINISTIC_CODE</span>
+                  <span class="actor-pill"><span class="actor-num">02</span>SINGLE_LLM_CALL</span>
+                  <span class="actor-pill"><span class="actor-num">03</span>AGENT_HARNESS</span>
+                  <span class="actor-pill"><span class="actor-num">04</span>HUMAN_GATE</span>
+                </div>
+              </div>
+            </div>
+            <div class="project-links">
+              <a class="link-primary" href="https://github.com/vinailead/agent-skills/blob/main/skills/ai-use-case-triage/SKILL.md" target="_blank" rel="noopener noreferrer">
+                View SKILL.md
+                <span class="material-symbols-outlined icon-xs" aria-hidden="true">arrow_outward</span>
+              </a>
+              <span class="meta-note">Problem-first &rarr; Quick Win / Strategic / Nice-to-Have / Thankless Task</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="toolkit-subgroup" id="mcps">
+          <div class="toolkit-subgroup-header">
+            <h3 class="toolkit-subgroup-title">MCP Servers</h3>
+            <span class="toolkit-subgroup-note">Zero-dependency stdio servers &middot; Listed on Glama</span>
+          </div>
+
+          <div class="trace-card" id="mcp-trace" aria-label="Example deterministic preflight decision trace">
           <div class="trace-bar">
             <span class="trace-title">runtime-trace &middot; deterministic preflight</span>
             <button type="button" class="trace-replay" id="trace-replay-btn">Replay</button>
@@ -728,7 +772,90 @@
           </ol>
         </div>
 
-        <div class="skills-grid">
+          <div class="skills-grid">
+          <article class="skill-card">
+            <div class="skill-top">
+              <div class="project-icon-wrap" aria-hidden="true">
+                <span class="material-symbols-outlined">shield</span>
+              </div>
+              <span class="project-domain">FinOps MCP</span>
+            </div>
+            <h3>budget-guard-mcp</h3>
+            <dl class="project-details">
+              <div>
+                <dt>What it does</dt>
+                <dd>Reserves projected USD spend <em>before</em> an LLM call, fails closed if the budget cap is unset/zero or exceeded, reconciles actual usage, and releases unbilled failover reservations.</dd>
+              </div>
+              <div>
+                <dt>Example</dt>
+                <dd>
+                  <pre class="mini-code" role="region" aria-label="budget-guard-mcp example" tabindex="0"><code>BUDGET_CAP_USD=1.00 python3 mcp_server.py
+reserve(0.60)  -&gt; ok (remaining: $0.40)
+reserve(0.60)  -&gt; blocked (exceeds cap)
+reconcile(0.25) -&gt; spent: $0.25, remaining: $0.75</code></pre>
+                </dd>
+              </div>
+            </dl>
+            <div class="project-links">
+              <a class="link-primary" href="https://github.com/vinailead/budget-guard-mcp" target="_blank" rel="noopener noreferrer">
+                <svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>
+                GitHub
+                <span class="material-symbols-outlined icon-xs" aria-hidden="true">arrow_outward</span>
+              </a>
+              <a class="link-secondary" href="https://glama.ai/mcp/servers/vinailead/budget-guard-mcp" target="_blank" rel="noopener noreferrer">
+                <span class="material-symbols-outlined icon-xs" aria-hidden="true">verified</span>
+                Listed on Glama
+                <span class="material-symbols-outlined icon-xs" aria-hidden="true">arrow_outward</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-top">
+              <div class="project-icon-wrap" aria-hidden="true">
+                <span class="material-symbols-outlined">verified</span>
+              </div>
+              <span class="project-domain">HITL Gate MCP</span>
+            </div>
+            <h3>risk-tiered-hitl-mcp</h3>
+            <dl class="project-details">
+              <div>
+                <dt>What it does</dt>
+                <dd>Enforces <code>TIER_0_READ</code>, <code>TIER_1_DRAFT</code>, and <code>TIER_2_WRITE_HITL</code> locks in front of tool calls. Unknown tools fail closed to human approval with single-use tokens and a SHA-256 audit chain.</dd>
+              </div>
+              <div>
+                <dt>Example</dt>
+                <dd>
+                  <pre class="mini-code" role="region" aria-label="risk-tiered-hitl-mcp example" tabindex="0"><code>evaluate("read_doc")      -&gt; allow
+evaluate("draft_reply")   -&gt; draft_queued
+evaluate("delete_record") -&gt; require_approval
+approve -&gt; single-use token -&gt; replay denied</code></pre>
+                </dd>
+              </div>
+            </dl>
+            <div class="project-links">
+              <a class="link-primary" href="https://github.com/vinailead/risk-tiered-hitl-mcp" target="_blank" rel="noopener noreferrer">
+                <svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>
+                GitHub
+                <span class="material-symbols-outlined icon-xs" aria-hidden="true">arrow_outward</span>
+              </a>
+              <a class="link-secondary" href="https://glama.ai/mcp/servers/vinailead/risk-tiered-hitl-mcp" target="_blank" rel="noopener noreferrer">
+                <span class="material-symbols-outlined icon-xs" aria-hidden="true">verified</span>
+                Listed on Glama
+                <span class="material-symbols-outlined icon-xs" aria-hidden="true">arrow_outward</span>
+              </a>
+            </div>
+          </article>
+        </div>
+        </div>
+
+        <div class="toolkit-subgroup" id="skills">
+          <div class="toolkit-subgroup-header">
+            <h3 class="toolkit-subgroup-title">SKILL.md Playbooks</h3>
+            <span class="toolkit-subgroup-note">Zero dependencies &middot; MIT &middot; works with any coding agent</span>
+          </div>
+
+          <div class="skills-grid">
           <article class="skill-card">
             <div class="skill-top">
               <div class="project-icon-wrap" aria-hidden="true">
@@ -834,136 +961,13 @@
           </article>
         </div>
 
-        <div class="skills-install">
+          <div class="skills-install">
           <div class="skills-install-copy">
             <strong>Use any skill in seconds</strong>
             <p>Works with Antigravity, Claude Code, Codex, Cursor, or any agent that loads <code>SKILL.md</code>.</p>
           </div>
           <pre class="install-code" role="region" aria-label="Install open-source skills command" tabindex="0"><code>git clone https://github.com/vinailead/agent-skills.git &amp;&amp; cp -r agent-skills/skills/* ~/.agents/skills/</code></pre>
         </div>
-      </div>
-    </section>
-
-    <!-- Open-Source MCP Servers Section -->
-    <section id="mcps" class="section section-muted mcp-section" aria-labelledby="mcps-heading">
-      <div class="container">
-        <div class="section-header">
-          <p class="section-kicker kicker-mixed">OPEN-SOURCE MCP SERVERS from my FACTORY</p>
-          <h2 id="mcps-heading">Governance &amp; cost-control MCPs</h2>
-          <p class="section-subtitle">
-            Minimal, zero-dependency stdio MCP servers extracted from my own AI builds &mdash;
-            drop them into any agent workflow to enforce spend caps and human approval gates in code.
-          </p>
-        </div>
-
-        <!-- Option 3: Live Decision Trace Preview -->
-        <div class="trace-card" id="mcp-trace" aria-label="Example deterministic preflight decision trace">
-          <div class="trace-bar">
-            <span class="trace-title">runtime-trace &middot; deterministic preflight</span>
-            <button type="button" class="trace-replay" id="trace-replay-btn">Replay</button>
-          </div>
-          <ol class="trace-lines">
-            <li class="trace-line">
-              <span class="trace-idx">01</span>
-              <span class="trace-step">pii_redact</span>
-              <span class="trace-val">2 identifiers masked before model call</span>
-              <span class="trace-tag">CODE</span>
-            </li>
-            <li class="trace-line">
-              <span class="trace-idx">02</span>
-              <span class="trace-step">budget_guard</span>
-              <span class="trace-val">$0.004 reserved / $0.050 session cap</span>
-              <span class="trace-tag">PASS</span>
-            </li>
-            <li class="trace-line">
-              <span class="trace-idx">03</span>
-              <span class="trace-step">risk_tier</span>
-              <span class="trace-val">TIER_2_WRITE_HITL &rarr; awaiting token</span>
-              <span class="trace-tag">HITL</span>
-            </li>
-            <li class="trace-line">
-              <span class="trace-idx">04</span>
-              <span class="trace-step">model_route</span>
-              <span class="trace-val">small open-weight &rarr; frontier fallback</span>
-              <span class="trace-tag">FINOPS</span>
-            </li>
-          </ol>
-        </div>
-
-        <div class="skills-grid">
-          <article class="skill-card">
-            <div class="skill-top">
-              <div class="project-icon-wrap" aria-hidden="true">
-                <span class="material-symbols-outlined">shield</span>
-              </div>
-              <span class="project-domain">FinOps MCP</span>
-            </div>
-            <h3>budget-guard-mcp</h3>
-            <dl class="project-details">
-              <div>
-                <dt>What it does</dt>
-                <dd>Reserves projected USD spend <em>before</em> an LLM call, fails closed if the budget cap is unset/zero or exceeded, reconciles actual usage, and releases unbilled failover reservations.</dd>
-              </div>
-              <div>
-                <dt>Example</dt>
-                <dd>
-                  <pre class="mini-code" role="region" aria-label="budget-guard-mcp example" tabindex="0"><code>BUDGET_CAP_USD=1.00 python3 mcp_server.py
-reserve(0.60)  -&gt; ok (remaining: $0.40)
-reserve(0.60)  -&gt; blocked (exceeds cap)
-reconcile(0.25) -&gt; spent: $0.25, remaining: $0.75</code></pre>
-                </dd>
-              </div>
-            </dl>
-            <div class="project-links">
-              <a class="link-primary" href="https://github.com/vinailead/budget-guard-mcp" target="_blank" rel="noopener noreferrer">
-                <svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>
-                GitHub
-                <span class="material-symbols-outlined icon-xs" aria-hidden="true">arrow_outward</span>
-              </a>
-              <a class="link-secondary" href="https://glama.ai/mcp/servers/vinailead/budget-guard-mcp" target="_blank" rel="noopener noreferrer">
-                <span class="material-symbols-outlined icon-xs" aria-hidden="true">verified</span>
-                Listed on Glama
-                <span class="material-symbols-outlined icon-xs" aria-hidden="true">arrow_outward</span>
-              </a>
-            </div>
-          </article>
-
-          <article class="skill-card">
-            <div class="skill-top">
-              <div class="project-icon-wrap" aria-hidden="true">
-                <span class="material-symbols-outlined">verified</span>
-              </div>
-              <span class="project-domain">HITL Gate MCP</span>
-            </div>
-            <h3>risk-tiered-hitl-mcp</h3>
-            <dl class="project-details">
-              <div>
-                <dt>What it does</dt>
-                <dd>Enforces <code>TIER_0_READ</code>, <code>TIER_1_DRAFT</code>, and <code>TIER_2_WRITE_HITL</code> locks in front of tool calls. Unknown tools fail closed to human approval with single-use tokens and a SHA-256 audit chain.</dd>
-              </div>
-              <div>
-                <dt>Example</dt>
-                <dd>
-                  <pre class="mini-code" role="region" aria-label="risk-tiered-hitl-mcp example" tabindex="0"><code>evaluate("read_doc")      -&gt; allow
-evaluate("draft_reply")   -&gt; draft_queued
-evaluate("delete_record") -&gt; require_approval
-approve -&gt; single-use token -&gt; replay denied</code></pre>
-                </dd>
-              </div>
-            </dl>
-            <div class="project-links">
-              <a class="link-primary" href="https://github.com/vinailead/risk-tiered-hitl-mcp" target="_blank" rel="noopener noreferrer">
-                <svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>
-                GitHub
-                <span class="material-symbols-outlined icon-xs" aria-hidden="true">arrow_outward</span>
-              </a>
-              <a class="link-secondary" href="https://glama.ai/mcp/servers/vinailead/risk-tiered-hitl-mcp" target="_blank" rel="noopener noreferrer">
-                <span class="material-symbols-outlined icon-xs" aria-hidden="true">verified</span>
-                Listed on Glama
-                <span class="material-symbols-outlined icon-xs" aria-hidden="true">arrow_outward</span>
-              </a>
-            </div>
-          </article>
         </div>
       </div>
     </section>

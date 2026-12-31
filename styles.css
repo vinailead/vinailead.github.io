@@ -1603,3 +1603,113 @@ dialog::backdrop {
     transition: none;
   }
 }
+
+/* Unified myToolkit Section */
+.toolkit-subgroup {
+  margin-top: 2.35rem;
+}
+
+.toolkit-subgroup-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.65rem;
+  margin-bottom: 1.25rem;
+}
+
+.toolkit-subgroup-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin: 0;
+  color: var(--ink);
+}
+
+.toolkit-subgroup-note {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.skill-card-featured {
+  grid-column: 1 / -1;
+  border-color: var(--border-strong);
+  border-left: 4px solid var(--ink);
+  padding: 1.75rem 1.75rem 1.55rem;
+  background: linear-gradient(180deg, #ffffff 0%, #fafafa 100%);
+  box-shadow: 0 8px 28px -18px rgba(9, 9, 11, 0.25);
+}
+
+.project-domain-featured {
+  background: var(--ink);
+  color: #ffffff;
+  border-color: var(--ink);
+}
+
+.skill-card-featured h3 {
+  font-size: 1.38rem;
+}
+
+.featured-body {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 1.5rem;
+  align-items: start;
+  margin-bottom: 0.75rem;
+}
+
+.actor-strip {
+  background: var(--ink);
+  color: #f4f4f5;
+  border-radius: 10px;
+  padding: 0.95rem 1.05rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+}
+
+.actor-strip-label {
+  color: #a1a1aa;
+  font-size: 0.67rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.6rem;
+}
+
+.actor-pills {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.45rem;
+}
+
+.actor-pill {
+  background: #18181b;
+  border: 1px solid #3f3f46;
+  border-radius: 7px;
+  padding: 0.45rem 0.55rem;
+  color: #fafafa;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.actor-num {
+  color: #a1a1aa;
+  font-size: 0.68rem;
+}
+
+.meta-note {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+@media (max-width: 760px) {
+  .featured-body {
+    grid-template-columns: 1fr;
+  }
+}
